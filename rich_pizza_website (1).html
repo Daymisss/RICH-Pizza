@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Pizza — Family Made, European Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #C41E3A; --dark-red: #8B0000; --gold: #D4A017; --cream: #FFF8E7;
+            --warm-white: #FFFAF0; --brown: #5C3A21; --dark: #1a1a1a; --orange: #E85D04;
+            --wood: #8B6914; --whatsapp: #25D366; --phone: #34B7F1;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--warm-white); color: var(--dark); overflow-x: hidden; }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-red) 0%, var(--red) 50%, var(--orange) 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding: 2rem;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s linear infinite;
+        }
+        @keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(-60px, -60px); } }
+
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; color: var(--cream); text-shadow: 3px 3px 0 var(--dark-red), 6px 6px 20px rgba(0,0,0,0.3); letter-spacing: -2px; margin-bottom: 0.5rem; animation: fadeInDown 1s ease-out; }
+        .logo-sub { font-size: clamp(1rem, 2.5vw, 1.5rem); color: var(--gold); font-weight: 500; letter-spacing: 8px; text-transform: uppercase; margin-bottom: 2rem; animation: fadeInDown 1s ease-out 0.2s both; }
+        .tagline { font-size: clamp(1.2rem, 3vw, 2rem); color: var(--cream); font-weight: 300; margin-bottom: 1rem; animation: fadeInUp 1s ease-out 0.4s both; }
+        .hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 2rem; line-height: 1.7; animation: fadeInUp 1s ease-out 0.6s both; }
+        .hero-pizza { width: 280px; height: 280px; margin: 2rem auto; position: relative; animation: spin 30s linear infinite, floatPizza 3s ease-in-out infinite; }
+        .hero-pizza img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 8px solid var(--gold); }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes floatPizza { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease-out 0.8s both; }
+        .btn { padding: 1rem 2.5rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; border: none; }
+        .btn-primary { background: var(--gold); color: var(--dark); }
+        .btn-primary:hover { background: var(--cream); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .btn-outline { background: transparent; color: var(--cream); border: 2px solid var(--cream); }
+        .btn-outline:hover { background: var(--cream); color: var(--dark-red); }
+
+        .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark); color: white; padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 -5px 30px rgba(0,0,0,0.3); flex-wrap: wrap; gap: 0.5rem; }
+        .sticky-info { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .sticky-phone { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+        .sticky-total { font-size: 1.1rem; font-weight: 600; }
+        .sticky-total span { color: var(--gold); font-size: 1.3rem; }
+        .sticky-delivery { font-size: 0.85rem; color: #aaa; }
+        .sticky-actions { display: flex; gap: 0.5rem; }
+        .btn-sticky { padding: 0.6rem 1.2rem; border-radius: 25px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+        .btn-call { background: var(--red); color: white; }
+        .btn-whatsapp { background: var(--whatsapp); color: white; }
+        .btn-cart { background: var(--gold); color: var(--dark); }
+
+        .info-section { background: var(--cream); padding: 4rem 2rem; text-align: center; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .info-card { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .info-card:hover { transform: translateY(-5px); }
+        .info-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--dark-red); margin-bottom: 0.5rem; }
+        .info-card p { color: #666; line-height: 1.6; }
+
+        .story-section { background: linear-gradient(to right, var(--brown), var(--wood)); padding: 5rem 2rem; color: var(--cream); text-align: center; position: relative; overflow: hidden; }
+        .story-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+        .story-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .story-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+        .story-content p { font-size: 1.15rem; line-height: 1.8; opacity: 0.9; }
+        .european-badge { display: inline-block; background: var(--gold); color: var(--dark); padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; margin-top: 1.5rem; font-size: 0.95rem; }
+
+        .menu-section { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--dark-red); margin-bottom: 0.5rem; }
+        .section-header p { color: #888; font-size: 1.1rem; }
+        .number-legend { background: linear-gradient(135deg, var(--dark-red), var(--red)); color: white; padding: 1rem 2rem; border-radius: 16px; max-width: 700px; margin: 0 auto 2rem; text-align: center; font-size: 0.95rem; }
+        .number-legend strong { color: var(--gold); }
+        .pizza-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+
+        .pizza-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1); cursor: pointer; position: relative; transition: transform 0.3s, box-shadow 0.3s; min-height: 400px; }
+        .pizza-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .pizza-card.exploded { cursor: default; }
+        .pizza-number { position: absolute; top: 12px; left: 12px; background: var(--gold); color: var(--dark); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; z-index: 5; box-shadow: 0 3px 10px rgba(0,0,0,0.2); border: 3px solid white; }
+        .pizza-visual { height: 220px; position: relative; overflow: hidden; background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%); display: flex; align-items: center; justify-content: center; }
+        .pizza-visual img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+        .pizza-card.exploded .pizza-visual img { animation: explode 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; }
+        @keyframes explode { 0% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); } 30% { transform: scale(1.3) rotate(15deg); opacity: 0.8; filter: blur(2px); } 60% { transform: scale(0.1) rotate(180deg) translateX(100px); opacity: 0.3; filter: blur(8px); } 100% { transform: scale(0) rotate(360deg) translateX(200px); opacity: 0; filter: blur(15px); } }
+
+        .explosion-particles { position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; }
+        .particle { position: absolute; width: 30px; height: 30px; border-radius: 50%; opacity: 0; }
+        .pizza-card.exploded .particle { animation: particleFly 1s ease-out forwards; }
+        .particle:nth-child(1) { background: #C41E3A; animation-delay: 0.1s; }
+        .particle:nth-child(2) { background: #D4A017; animation-delay: 0.15s; }
+        .particle:nth-child(3) { background: #228B22; animation-delay: 0.2s; }
+        .particle:nth-child(4) { background: #FF6347; animation-delay: 0.25s; }
+        .particle:nth-child(5) { background: #8B4513; animation-delay: 0.3s; }
+        .particle:nth-child(6) { background: #FFD700; animation-delay: 0.35s; }
+        .particle:nth-child(7) { background: #DC143C; animation-delay: 0.4s; }
+        .particle:nth-child(8) { background: #32CD32; animation-delay: 0.45s; }
+
+        @keyframes particleFly { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(1) { animation-name: particleFly1; }
+        @keyframes particleFly1 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-120px, -100px) scale(1.5) rotate(720deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(2) { animation-name: particleFly2; }
+        @keyframes particleFly2 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(100px, -120px) scale(1.2) rotate(-540deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(3) { animation-name: particleFly3; }
+        @keyframes particleFly3 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-80px, 80px) scale(1.3) rotate(450deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(4) { animation-name: particleFly4; }
+        @keyframes particleFly4 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(120px, 60px) scale(1.4) rotate(-360deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(5) { animation-name: particleFly5; }
+        @keyframes particleFly5 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(60px, -80px) scale(1.1) rotate(630deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(6) { animation-name: particleFly6; }
+        @keyframes particleFly6 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-100px, 40px) scale(1.6) rotate(-480deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(7) { animation-name: particleFly7; }
+        @keyframes particleFly7 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(40px, 100px) scale(1.2) rotate(360deg); opacity: 0; } }
+        .pizza-card.exploded .particle:nth-child(8) { animation-name: particleFly8; }
+        @keyframes particleFly8 { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-60px, -60px) scale(1.3) rotate(-720deg); opacity: 0; } }
+
+        .info-panel { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: white; padding: 2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease 0.6s; z-index: 10; }
+        .pizza-card.exploded .info-panel { opacity: 1; pointer-events: all; }
+        .info-panel h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark-red); margin-bottom: 0.5rem; }
+        .info-panel .price-tag { font-size: 2rem; font-weight: 700; color: var(--gold); margin-bottom: 1rem; }
+        .info-panel .desc { color: #666; line-height: 1.6; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .info-panel .size-note { font-size: 0.85rem; color: #999; margin-bottom: 1rem; }
+        .btn-add { background: var(--red); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+        .btn-add:hover { background: var(--dark-red); transform: scale(1.05); }
+        .btn-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .btn-close:hover { background: #f0f0f0; color: var(--dark); }
+
+        .card-content { padding: 1.5rem; transition: opacity 0.3s; }
+        .pizza-card.exploded .card-content { opacity: 0; pointer-events: none; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+        .card-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--dark); }
+        .card-price { font-size: 1.4rem; font-weight: 700; color: var(--red); }
+        .card-desc { color: #777; font-size: 0.9rem; line-height: 1.5; }
+        .card-number-badge { display: inline-block; background: var(--gold); color: var(--dark); padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-right: 0.5rem; }
+        .card-emoji { font-size: 2rem; position: absolute; top: 1rem; right: 1rem; opacity: 0.3; transition: opacity 0.3s, transform 0.3s; }
+        .pizza-card:hover .card-emoji { opacity: 0.6; transform: scale(1.2) rotate(10deg); }
+
+        .extras-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+        .extra-card { background: white; border-radius: 16px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+        .extra-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .extra-card.selected { border-color: var(--red); background: #fff5f5; }
+        .extra-card h4 { font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--dark); }
+        .extra-card .price { font-size: 1.3rem; font-weight: 700; color: var(--red); }
+        .extra-card .desc { font-size: 0.85rem; color: #888; margin-top: 0.3rem; }
+
+        .order-section { background: linear-gradient(135deg, var(--cream) 0%, #fff 100%); padding: 4rem 2rem; text-align: center; }
+        .order-box { max-width: 600px; margin: 0 auto; background: white; border-radius: 24px; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .order-box h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dark-red); margin-bottom: 1.5rem; }
+        .order-list { text-align: left; margin-bottom: 1.5rem; max-height: 200px; overflow-y: auto; }
+        .order-item { display: flex; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px dashed #eee; font-size: 0.95rem; }
+        .order-item .item-number { background: var(--gold); color: var(--dark); padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; margin-right: 0.4rem; }
+        .order-item .remove-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 1.2rem; margin-left: 0.5rem; opacity: 0; transition: opacity 0.3s; }
+        .order-item:hover .remove-btn { opacity: 1; }
+        .order-totals { border-top: 2px solid var(--gold); padding-top: 1rem; text-align: right; }
+        .order-totals .subtotal { font-size: 1rem; color: #666; }
+        .order-totals .delivery { font-size: 1rem; color: #666; }
+        .order-totals .delivery.free { color: #228B22; font-weight: 600; }
+        .order-totals .total { font-size: 1.8rem; font-weight: 700; color: var(--dark-red); margin-top: 0.5rem; }
+        .order-totals .total span { color: var(--gold); }
+        .delivery-note { font-size: 0.9rem; color: #888; margin-top: 0.5rem; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-box { background: white; border-radius: 24px; padding: 2.5rem; max-width: 450px; width: 90%; text-align: center; transform: scale(0.8) translateY(20px); transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+        .modal-box h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--dark-red); margin-bottom: 0.5rem; }
+        .modal-box .modal-sub { color: #888; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .modal-order-summary { background: var(--cream); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.5rem; text-align: left; max-height: 150px; overflow-y: auto; }
+        .modal-order-summary .modal-item { display: flex; justify-content: space-between; padding: 0.3rem 0; font-size: 0.9rem; border-bottom: 1px dashed #ddd; }
+        .modal-order-summary .modal-item:last-child { border-bottom: none; }
+        .modal-order-summary .modal-total { text-align: right; font-weight: 700; font-size: 1.2rem; color: var(--dark-red); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 2px solid var(--gold); }
+        .modal-actions { display: flex; flex-direction: column; gap: 0.8rem; }
+        .btn-modal { padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.3s; text-decoration: none; }
+        .btn-whatsapp-modal { background: var(--whatsapp); color: white; }
+        .btn-whatsapp-modal:hover { background: #1faa52; transform: translateY(-2px); }
+        .btn-phone-modal { background: var(--phone); color: white; }
+        .btn-phone-modal:hover { background: #2a9fd6; transform: translateY(-2px); }
+        .btn-cancel-modal { background: #f0f0f0; color: #666; }
+        .btn-cancel-modal:hover { background: #e0e0e0; }
+        .modal-hint { font-size: 0.8rem; color: #999; margin-top: 1rem; }
+
+        footer { background: var(--dark); color: white; padding: 3rem 2rem 6rem; text-align: center; }
+        .footer-content { max-width: 800px; margin: 0 auto; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+        .footer-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 2rem 0; text-align: left; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem; }
+        .footer-col p, .footer-col a { color: #aaa; font-size: 0.9rem; line-height: 1.6; text-decoration: none; }
+        .footer-col a:hover { color: var(--gold); }
+        .copyright { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #333; color: #666; font-size: 0.85rem; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero-pizza { width: 200px; height: 200px; }
+            .pizza-grid { grid-template-columns: 1fr; }
+            .sticky-bar { flex-direction: column; text-align: center; }
+            .sticky-info { justify-content: center; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; justify-content: center; }
+            .modal-box { padding: 1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo-text">🍕 Rich Pizza</div>
+            <div class="logo-sub">Family Made • European Style</div>
+            <p class="tagline">"Big flavours. Good vibes. No regrets."</p>
+            <p class="hero-desc">
+                A family-run pizzeria bringing authentic European-style flavours to Auckland. 
+                Every pizza is homemade with love, just like back home in Europe. 
+                30cm of pure happiness, baked fresh to order.
+            </p>
+            <div class="hero-pizza">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp" alt="Rich Pizza - Fresh European Style Pizza">
+            </div>
+            <div class="cta-buttons">
+                <a href="#menu" class="btn btn-primary">🍕 Explore Menu</a>
+                <a href="tel:0212488722" class="btn btn-outline">📞 Call to Order</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="info-grid">
+            <div class="info-card fade-in">
+                <div class="info-icon">📍</div>
+                <h3>Location</h3>
+                <p>Auckland, Forrest Hill<br>North Shore</p>
+            </div>
+            <div class="info-card fade-in">
+                <div class="info-icon">🚚</div>
+                <h3>Delivery</h3>
+                <p>North Shore & West Auckland<br><strong>FREE</strong> on 3+ pizzas<br>Otherwise $10 delivery</p>
+            </div>
+            <div class="info-card fade-in">
+                <div class="info-icon">📏</div>
+                <h3>Size</h3>
+                <p>All pizzas are<br><strong>30 cm</strong> of happiness</p>
+            </div>
+            <div class="info-card fade-in">
+                <div class="info-icon">🌿</div>
+                <h3>Allergies?</h3>
+                <p>Got allergies? Just ask —<br>we got you!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="story-content">
+            <h2>Made with Love, European Style</h2>
+            <p>
+                Rich Pizza started as a family dream — bringing the authentic taste of European homemade pizzas 
+                to Auckland. Every dough is hand-stretched, every sauce is crafted from scratch, and every 
+                topping is chosen with care. We don't just make pizza; we share a piece of our family's heart 
+                with every order. From our kitchen to your table — experience pizza the way it was meant to be.
+            </p>
+            <div class="european-badge">🇪🇺 Authentic European Recipes • 👨‍👩‍👧‍👦 Family Run</div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="section-header fade-in">
+            <h2>🍕 CLASSICS</h2>
+            <p>The go-to crew — timeless favourites, European style</p>
+        </div>
+        <div class="number-legend">
+            <strong>💡 Easy Ordering:</strong> Each pizza has a number! Just tell us <strong>"I want #5 and #12"</strong> — 
+            no need to pronounce tricky names. Perfect for phone & WhatsApp orders!
+        </div>
+        <div class="pizza-grid" id="classics-grid"></div>
+    </section>
+
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2>🔥 LOADED & SAUCY</h2>
+            <p>Fan favourites — bold flavours, big bites</p>
+        </div>
+        <div class="number-legend">
+            <strong>💡 Easy Ordering:</strong> Numbers continue from Classics! <strong>#20 to #33</strong> — 
+            just say the numbers when you call or message us.
+        </div>
+        <div class="pizza-grid" id="loaded-grid"></div>
+    </section>
+
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2>➕ EXTRAS</h2>
+            <p>Build your beast — add what you love</p>
+        </div>
+        <div class="extras-grid" id="extras-grid"></div>
+    </section>
+
+    <section class="order-section" id="order-summary">
+        <div class="order-box fade-in">
+            <h2>🛒 Your Order</h2>
+            <div class="order-list" id="order-list">
+                <p style="color: #999; text-align: center; padding: 2rem 0;">Click on any pizza to add it to your order!</p>
+            </div>
+            <div class="order-totals" id="order-totals" style="display: none;">
+                <div class="subtotal">Subtotal: <span id="subtotal">$0.00</span></div>
+                <div class="delivery" id="delivery-line">Delivery: <span id="delivery">$10.00</span></div>
+                <div class="total">Total: <span id="total">$0.00</span></div>
+                <div class="delivery-note" id="delivery-note">Add 2 more pizzas for FREE delivery!</div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="showOrderModal()">
+                📱 Place Order (Phone / WhatsApp)
+            </button>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-box">
+            <h2>🍕 Ready to Order?</h2>
+            <p class="modal-sub">Choose how you'd like to place your order</p>
+            <div class="modal-order-summary" id="modal-summary">
+                <p style="color: #999; text-align: center;">Your cart is empty</p>
+            </div>
+            <div class="modal-actions">
+                <a href="#" class="btn-modal btn-whatsapp-modal" id="whatsapp-btn" target="_blank">
+                    💬 Order via WhatsApp
+                </a>
+                <a href="tel:0212488722" class="btn-modal btn-phone-modal">
+                    📞 Call to Order
+                </a>
+                <button class="btn-modal btn-cancel-modal" onclick="closeOrderModal()">
+                    ✕ Continue Browsing
+                </button>
+            </div>
+            <p class="modal-hint">
+                📍 Forrest Hill, Auckland • 🚚 North Shore & West Auckland<br>
+                Minimum 3 pizzas for FREE delivery
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🍕 Rich Pizza</div>
+            <p style="color: #aaa; margin-bottom: 1rem;">Family Made • European Style • Auckland</p>
+            <div class="footer-info">
+                <div class="footer-col">
+                    <h4>📍 Location</h4>
+                    <p>Forrest Hill<br>Auckland, New Zealand</p>
+                </div>
+                <div class="footer-col">
+                    <h4>📞 Phone</h4>
+                    <p><a href="tel:0212488722">021 248 8722</a></p>
+                </div>
+                <div class="footer-col">
+                    <h4>🚚 Delivery</h4>
+                    <p>North Shore & West Auckland<br>Free on 3+ pizzas</p>
+                </div>
+                <div class="footer-col">
+                    <h4>⏰ Hours</h4>
+                    <p>Open Daily<br>Order anytime!</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Rich Pizza — Family owned & operated. All prices in NZD. 30cm pizzas.
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-bar">
+        <div class="sticky-info">
+            <div class="sticky-phone">📞 021 248 8722</div>
+            <div class="sticky-total">Order: <span id="sticky-total">$0.00</span></div>
+            <div class="sticky-delivery" id="sticky-delivery">🚚 $10 delivery | Free on 3+ pizzas</div>
+        </div>
+        <div class="sticky-actions">
+            <a href="tel:0212488722" class="btn-sticky btn-call">📞 Call</a>
+            <a href="#" class="btn-sticky btn-whatsapp" id="sticky-whatsapp" target="_blank">💬 WhatsApp</a>
+            <button class="btn-sticky btn-cart" onclick="document.getElementById('order-summary').scrollIntoView({behavior:'smooth'})">🛒 Cart</button>
+        </div>
+    </div>
+
+    <script>
+
+        const menuData = {
+            classics: [
+                {name: "Margherita", nzd: 21.26, eur: 9.00, desc: "Simple, cheesy, happy — tomato, double cheese & love", emoji: "🍕", number: 1, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Salami", nzd: 21.26, eur: 9.00, desc: "A classic hit — cheese + salami = always a win", emoji: "🍕", number: 2, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Ham", nzd: 21.26, eur: 9.00, desc: "Cheesy, hammy goodness", emoji: "🍕", number: 3, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Cheese Lovers", nzd: 21.26, eur: 9.00, desc: "Extra cheesy with sweet peppers — say less", emoji: "🧀", number: 4, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Sausage", nzd: 22.44, eur: 9.50, desc: "Juicy sausages, melty cheese, done right", emoji: "🌭", number: 5, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Marta's Special", nzd: 22.44, eur: 9.50, desc: "Sweet & salty combo — salami + pineapple magic", emoji: "🍍", number: 6, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Super Mario", nzd: 23.62, eur: 10.00, desc: "Salami + mushrooms = power-up pizza", emoji: "🍄", number: 7, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Student Deal", nzd: 23.62, eur: 10.00, desc: "Salami, pickles & garlic sauce — budget but tasty", emoji: "🥒", number: 8, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Bacon", nzd: 23.62, eur: 10.00, desc: "Crispy bacon, cheese, garlic sauce... need we say more?", emoji: "🥓", number: 9, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Chicken", nzd: 23.62, eur: 10.00, desc: "Juicy chicken, fresh toppings & garlic sauce", emoji: "🍗", number: 10, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Burger Pizza", nzd: 23.62, eur: 10.00, desc: "Basically a cheeseburger... but pizza", emoji: "🍔", number: 11, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Country Style", nzd: 23.62, eur: 10.00, desc: "Bacon, salami, onion — big, bold flavours", emoji: "🏕️", number: 12, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Spicy", nzd: 23.62, eur: 10.00, desc: "Salami + jalapeños — brings the heat", emoji: "🌶️", number: 13, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Veggie", nzd: 23.62, eur: 10.00, desc: "Loaded with fresh veggies & good vibes", emoji: "🥬", number: 14, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Tuna", nzd: 23.62, eur: 10.00, desc: "Tuna, olives & onion — seaside feels", emoji: "🐟", number: 15, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Garden Mix", nzd: 23.62, eur: 10.00, desc: "Fresh veggies, mushrooms & crunch", emoji: "🥗", number: 16, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Mexican", nzd: 23.62, eur: 10.00, desc: "Minced meat, corn & spices — fiesta time", emoji: "🌮", number: 17, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Exotic", nzd: 23.62, eur: 10.00, desc: "Ham + pineapple — sweet escape", emoji: "🏝️", number: 18, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Pesto Chicken", nzd: 28.35, eur: 12.00, desc: "Pesto, chicken, feta & cherry tomatoes — fresh & fancy", emoji: "🌿", number: 19, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+            ],
+            loaded: [
+                {name: "Hot Vista", nzd: 28.35, eur: 12.00, desc: "Salami, chicken & a spicy kick", emoji: "🔥", number: 20, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Spring Feels", nzd: 30.71, eur: 13.00, desc: "Ham, bacon, fresh crunch & garlic sauce", emoji: "🌸", number: 21, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "City Bite", nzd: 30.71, eur: 13.00, desc: "Bacon, mushrooms, garlic — big city flavour", emoji: "🏙️", number: 22, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "BBQ Boss", nzd: 30.71, eur: 13.00, desc: "BBQ sauce, bacon & smoky goodness", emoji: "🔥", number: 23, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Crispy Country", nzd: 30.71, eur: 13.00, desc: "Bacon, crispy onion, BBQ & curry sauce — wild combo", emoji: "🤠", number: 24, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Kristine's Special", nzd: 30.71, eur: 13.00, desc: "Loaded with meat, jalapeños & double sauce action", emoji: "💪", number: 25, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Cheeseburger", nzd: 30.71, eur: 13.00, desc: "Double cheese, pickles, onion & burger sauce", emoji: "🍔", number: 26, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Marca Special", nzd: 30.71, eur: 13.00, desc: "Crispy onion, bacon & ALL the sauces", emoji: "🧅", number: 27, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Tasty One", nzd: 30.71, eur: 13.00, desc: "Double cheese, bacon & BBQ goodness", emoji: "😋", number: 28, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Grand", nzd: 30.71, eur: 13.00, desc: "Chicken, mushrooms & extra cheese — big bite energy", emoji: "👑", number: 29, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Papucis", nzd: 33.08, eur: 14.00, desc: "Ham, bacon, salami — full house", emoji: "🏠", number: 30, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+                {name: "Old School", nzd: 33.08, eur: 14.00, desc: "Ham, mushrooms & tomatoes — simple & solid", emoji: "📻", number: 31, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/53e8ebf337601f2b7f279af18bf4dc7f631d0eae.webp"},
+                {name: "Kebab Style", nzd: 33.08, eur: 14.00, desc: "Chicken, fresh salad, garlic + BBQ sauce", emoji: "🥙", number: 32, img: "https://kimi-web-img.moonshot.cn/img/visitlimbazi.lv/ec450d70bf3dcc99184245fbe8e82c6817f2df40.webp"},
+                {name: "Limbazi Special", nzd: 35.44, eur: 15.00, desc: "Cheese, bacon, shrimp & cherry tomatoes — treat yourself", emoji: "🦐", number: 33, img: "https://kimi-web-img.moonshot.cn/img/www.visitlimbazi.lv/d3ed18af1f4851aecc0037f0d288327e49a83cdc.webp"},
+            ],
+            extras: [
+                {name: "Extra Sauce", nzd: 2.36, eur: 1.00, desc: "Add more flavour"},
+                {name: "Extra Veggies", nzd: 3.54, eur: 1.50, desc: "Fresh veggie toppings"},
+                {name: "Extra Meat", nzd: 5.91, eur: 2.50, desc: "More meaty goodness"},
+                {name: "Extra Cheese", nzd: 7.09, eur: 3.00, desc: "Double down on cheese"},
+                {name: "Extra Shrimp", nzd: 8.27, eur: 3.50, desc: "Premium seafood topping"},
+            ]
+        };
+
+        let cart = [];
+        const PHONE_NUMBER = "0212488722";
+        const WHATSAPP_NUMBER = "64212488722";
+
+        function createPizzaCard(pizza, index, category) {
+            const card = document.createElement('div');
+            card.className = 'pizza-card fade-in';
+            card.dataset.name = pizza.name;
+            card.dataset.price = pizza.nzd;
+            card.dataset.category = category;
+            card.dataset.number = pizza.number;
+
+            card.innerHTML = `
+                <div class="pizza-number">${pizza.number}</div>
+                <div class="pizza-visual">
+                    <img src="${pizza.img}" alt="${pizza.name}" loading="lazy">
+                    <div class="explosion-particles">
+                        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+                        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+                    </div>
+                    <div class="info-panel">
+                        <button class="btn-close" onclick="event.stopPropagation(); closeCard(this)">✕</button>
+                        <h3>${pizza.emoji} #${pizza.number} ${pizza.name}</h3>
+                        <div class="price-tag">$${pizza.nzd.toFixed(2)} NZD</div>
+                        <p class="desc">${pizza.desc}</p>
+                        <p class="size-note">📏 30cm • Homemade • European Style</p>
+                        <button class="btn-add" onclick="event.stopPropagation(); addToCart('${pizza.name}', ${pizza.nzd}, '${category}', ${pizza.number})">
+                            🛒 Add to Order
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3><span class="card-number-badge">#${pizza.number}</span>${pizza.name}</h3>
+                        <div class="card-price">$${pizza.nzd.toFixed(2)}</div>
+                    </div>
+                    <p class="card-desc">${pizza.desc}</p>
+                    <div class="card-emoji">${pizza.emoji}</div>
+                </div>
+            `;
+
+            card.addEventListener('click', function(e) {
+                if (!this.classList.contains('exploded')) {
+                    this.classList.add('exploded');
+                }
+            });
+
+            return card;
+        }
+
+        function closeCard(btn) {
+            const card = btn.closest('.pizza-card');
+            card.classList.remove('exploded');
+        }
+
+        function createExtraCard(extra, index) {
+            const card = document.createElement('div');
+            card.className = 'extra-card fade-in';
+            card.dataset.name = extra.name;
+            card.dataset.price = extra.nzd;
+
+            card.innerHTML = `
+                <h4>${extra.name}</h4>
+                <div class="price">$${extra.nzd.toFixed(2)}</div>
+                <p class="desc">${extra.desc}</p>
+            `;
+
+            card.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                if (this.classList.contains('selected')) {
+                    addToCart(extra.name, extra.nzd, 'extras', null);
+                } else {
+                    removeFromCart(extra.name);
+                }
+            });
+
+            return card;
+        }
+
+        function addToCart(name, price, category, number) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({name, price, category, number, qty: 1});
+            }
+            updateCart();
+
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ Added!';
+            btn.style.background = '#228B22';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 1500);
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            document.querySelectorAll('.extra-card').forEach(card => {
+                if (card.dataset.name === name) card.classList.remove('selected');
+            });
+            updateCart();
+        }
+
+        function updateCart() {
+            const orderList = document.getElementById('order-list');
+            const orderTotals = document.getElementById('order-totals');
+            const subtotalEl = document.getElementById('subtotal');
+            const deliveryEl = document.getElementById('delivery');
+            const deliveryLine = document.getElementById('delivery-line');
+            const totalEl = document.getElementById('total');
+            const deliveryNote = document.getElementById('delivery-note');
+            const stickyTotal = document.getElementById('sticky-total');
+            const stickyDelivery = document.getElementById('sticky-delivery');
+
+            const pizzaCount = cart.filter(item => item.category !== 'extras').reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = pizzaCount >= 3 ? 0 : 10;
+            const total = subtotal + deliveryFee;
+
+            if (cart.length === 0) {
+                orderList.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem 0;">Click on any pizza to add it to your order!</p>';
+                orderTotals.style.display = 'none';
+            } else {
+                orderList.innerHTML = cart.map(item => {
+                    const numBadge = item.number ? `<span class="item-number">#${item.number}</span>` : '';
+                    return `<div class="order-item"><span>${numBadge}${item.qty}x ${item.name}</span><span>$${(item.price * item.qty).toFixed(2)} <button class="remove-btn" onclick="removeFromCart('${item.name}')">🗑️</button></span></div>`;
+                }).join('');
+                orderTotals.style.display = 'block';
+            }
+
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            if (deliveryFee === 0) {
+                deliveryLine.classList.add('free');
+                deliveryEl.textContent = 'FREE 🎉';
+                deliveryNote.textContent = '🎉 You got FREE delivery!';
+            } else {
+                deliveryLine.classList.remove('free');
+                deliveryEl.textContent = `$${deliveryFee.toFixed(2)}`;
+                const needed = 3 - pizzaCount;
+                deliveryNote.textContent = needed > 0 ? `Add ${needed} more pizza${needed > 1 ? 's' : ''} for FREE delivery!` : '🎉 You got FREE delivery!';
+            }
+            totalEl.innerHTML = `<span>$${total.toFixed(2)}</span>`;
+
+            stickyTotal.textContent = `$${total.toFixed(2)}`;
+            stickyDelivery.textContent = pizzaCount >= 3 ? '🚚 FREE Delivery!' : `🚚 $10 delivery | ${3 - pizzaCount} more for FREE`;
+
+            updateWhatsAppLinks();
+        }
+
+        function updateWhatsAppLinks() {
+            const pizzaCount = cart.filter(item => item.category !== 'extras').reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = pizzaCount >= 3 ? 0 : 10;
+            const total = subtotal + deliveryFee;
+
+            let message = "🍕 *Rich Pizza Order* 🍕%0A%0A";
+            if (cart.length === 0) {
+                message += "Hi! I would like to place an order for pizza.";
+            } else {
+                cart.forEach(item => {
+                    const numStr = item.number ? `#${item.number} ` : '';
+                    message += `• ${numStr}${item.qty}x ${item.name} — $${(item.price * item.qty).toFixed(2)}%0A`;
+                });
+                message += `%0A*Subtotal:* $${subtotal.toFixed(2)}%0A`;
+                message += `*Delivery:* ${deliveryFee === 0 ? 'FREE 🎉' : '$' + deliveryFee.toFixed(2)}%0A`;
+                message += `*Total:* $${total.toFixed(2)}%0A%0A`;
+                message += "📍 My address: ___________%0A";
+                message += "📞 My phone: ___________";
+            }
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+            document.getElementById('whatsapp-btn').href = whatsappUrl;
+            document.getElementById('sticky-whatsapp').href = whatsappUrl;
+        }
+
+        function showOrderModal() {
+            const modal = document.getElementById('order-modal');
+            const summary = document.getElementById('modal-summary');
+
+            const pizzaCount = cart.filter(item => item.category !== 'extras').reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = pizzaCount >= 3 ? 0 : 10;
+            const total = subtotal + deliveryFee;
+
+            if (cart.length === 0) {
+                summary.innerHTML = '<p style="color: #999; text-align: center;">Your cart is empty. Add some pizzas first!</p>';
+            } else {
+                summary.innerHTML = cart.map(item => {
+                    const numStr = item.number ? `#${item.number} ` : '';
+                    return `<div class="modal-item"><span>${numStr}${item.qty}x ${item.name}</span><span>$${(item.price * item.qty).toFixed(2)}</span></div>`;
+                }).join('') + `<div class="modal-total">Total: $${total.toFixed(2)} ${deliveryFee === 0 ? '(FREE Delivery!)' : ''}</div>`;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.remove('active');
+        }
+
+        document.getElementById('order-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeOrderModal();
+        });
+
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const classicsGrid = document.getElementById('classics-grid');
+            menuData.classics.forEach((pizza, i) => classicsGrid.appendChild(createPizzaCard(pizza, i, 'classics')));
+
+            const loadedGrid = document.getElementById('loaded-grid');
+            menuData.loaded.forEach((pizza, i) => loadedGrid.appendChild(createPizzaCard(pizza, i, 'loaded')));
+
+            const extrasGrid = document.getElementById('extras-grid');
+            menuData.extras.forEach((extra, i) => extrasGrid.appendChild(createExtraCard(extra, i)));
+
+            setupScrollAnimations();
+            updateWhatsAppLinks();
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
